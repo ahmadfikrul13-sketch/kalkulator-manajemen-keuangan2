@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator manajemen keuangan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>  Kalkulator Manajemen Keuangan</h2>
+        <p> Atur keuangan mu dari sekarang dan rasakan manfaatnya di masa depan <strong>{{ variabel_nama }}</strong>!</p>
+        
+        <div class="input-group">
+            <label for="gaji">Total Gaji Bulanan (Rp):</label>
+            <input type="number" id="gaji" placeholder="Contoh: 5000000" oninput="hitungKeuangan()">
+        </div>
+
+        <div class="results">
+            <div class="card kebutuhan">
+                <span>🏠 Kebutuhan (40%)</span>
+                <h3 id="res-kebutuhan">Rp 0</h3>
+            </div>
+            <div class="card keinginan">
+                <span>🛍️ Keinginan (10%)</span>
+                <h3 id="res-keinginan">Rp 0</h3>
+            </div>
+            <div class="card investasi">
+                <span>📈 Investasi (20%)</span>
+                <h3 id="res-investasi">Rp 0</h3>
+            </div>
+            <div class="card darurat">
+                <span>🚨 Dana Darurat (15%)</span>
+                <h3 id="res-darurat">Rp 0</h3>
+            </div>
+            <div class="card tua">
+                <span>🧓 Dana Usia Tua (15%)</span>
+                <h3 id="res-tua">Rp 0</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hitungKeuangan() {
+            let gaji = document.getElementById('gaji').value;
+            if (gaji > 0) {
+                document.getElementById('res-kebutuhan').innerText = "Rp " + (gaji * 0.4).toLocaleString('id-ID');
+                document.getElementById('res-keinginan').innerText = "Rp " + (gaji * 0.1).toLocaleString('id-ID');
+                document.getElementById('res-investasi').innerText = "Rp " + (gaji * 0.2).toLocaleString('id-ID');
+                document.getElementById('res-darurat').innerText = "Rp " + (gaji * 0.15).toLocaleString('id-ID');
+                document.getElementById('res-tua').innerText = "Rp " + (gaji * 0.15).toLocaleString('id-ID');
+            }
+        }
+    </script>
+</body>
+</html>
